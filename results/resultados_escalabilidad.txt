@@ -1,0 +1,51 @@
+RESUMEN DE RESULTADOS DE ESCALABILIDAD
+
+Este archivo resume las métricas de rendimiento del algoritmo B&B
+ejecutado en la plataforma de prueba.
+
+==================================================
+Plataforma: Lenovo, Intel Core i3 10th Gen, 8 GB RAM, Windows 11
+==================================================
+
+==================================================
+  ANÁLISIS DE RENDIMIENTO DE TSP CON BRANCH AND BOUND
+==================================================
+
+--- 1. Escenario de Validación (N=10) ---
+Objetivo: Comprobar la correctitud con una matriz conocida.
+Formato de matriz simple detectado. Leyendo directamente...
+Matriz 'data/tsp_10.tsp' cargada exitosamente (N=10).
+
+--- Resultados (N=10) ---
+Costo Mínimo Total: 160
+Ruta Óptima:        [1, 2, 8, 7, 3, 4, 9, 10, 6, 5, 1]
+Tiempo (s):         3.217
+Verificación de costo (160): Éxito
+
+==================================================
+--- 2. Escenario de Escalabilidad (N=5, 10, 15) ---
+Objetivo: Analizar el 'punto de quiebre' del algoritmo.
+
+--- Calculando para N = 5 ---
+Resultados (N=5):
+  Costo Óptimo: 201
+  Ruta:         [1, 3, 4, 5, 2, 1]
+  Tiempo (s):   4.401
+
+--- Calculando para N = 10 ---
+Resultados (N=10):
+  Costo Óptimo: 292
+  Ruta:         [1, 2, 8, 5, 6, 4, 10, 9, 3, 7, 1]
+  Tiempo (s):   4.566
+
+--- Calculando para N = 15 ---
+Resultados (N=15):
+  Costo Óptimo: 324
+  Ruta:         [1, 7, 11, 14, 2, 8, 5, 6, 15, 4, 10, 9, 13, 12, 3, 1]
+  Tiempo (s):   7.62
+
+--- OBSERVACIÓN ---
+Se confirma un crecimiento de tiempo no lineal (exponencial).
+El "punto de quiebre" se identifica alrededor de N=15. Los intentos
+con N >= 20 no se completan en un tiempo razonable o agotan
+los 8 GB de RAM del sistema.
